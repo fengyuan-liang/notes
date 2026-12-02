@@ -4342,9 +4342,11 @@ public String removeDuplicateLetters(String s) {
 }
 ```
 
+# 图算法
 
+## [1202. 交换字符串中的元素](https://leetcode.cn/problems/smallest-string-with-swaps/)
 
-
+还没做 TODO
 
 # 排序
 
@@ -4572,9 +4574,41 @@ public String decodeString(String s) {
 
 
 
+## [53. 最大子数组和](https://leetcode.cn/problems/maximum-subarray/)
 
+这题可以转换为前缀和和买卖最佳股票时机问题
 
+请注意，由于题目要求子数组不能为空，应当**先计算前缀和-最小前缀和，再更新最小前缀和**。相当于不能在同一天买入股票又卖出股票。
 
+ ```java
+ // 前缀和解法
+ // arr[0] + arr[1] + ... + arr[n] = pre[n+1]
+ // arr[left, right] = arr[0, right] - arr[0, left-1] = pre[right+1] - pre[left]
+ public int maxSubArray(int[] nums) {
+     int preSum = 0;
+     int ans = Integer.MIN_VALUE;
+     int minPre = 0;
+     for (int num : nums) {
+         preSum += num;
+         ans = Math.max(ans, preSum - minPre);
+         // 维护最小前缀和
+         minPre = Math.min(minPre, preSum);
+     }
+     return ans;
+ }
+ 
+ // 动态规划做法
+ public int maxSubArray(int[] nums) {
+     int[] dp = new int[nums.length+1];
+     dp[0] = nums[0];
+     int ans = dp[0];
+     for (int i = 1; i < nums.length; i++) {
+         dp[i] = Math.max(dp[i - 1], 0) + nums[i];
+         ans = Math.max(ans, dp[i]);
+     }
+     return ans;
+ }
+ ```
 
 
 
